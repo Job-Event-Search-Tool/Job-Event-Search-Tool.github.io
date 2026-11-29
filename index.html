@@ -13,8 +13,8 @@
 <title>Events</title>
 <style>
 [hidden]{display:none!important}
-:root{--bg:#fbfbfa;--card:#fff;--ink:#1a1d21;--dim:#6b7280;--line:#e5e7eb;--accent:#1462b5;--bad:#a13b2f}
-@media (prefers-color-scheme:dark){:root{--bg:#14161a;--card:#1c1f24;--ink:#e8eaed;--dim:#9aa2ad;--line:#2c3138;--accent:#5fa8ff;--bad:#ef7b6b}}
+:root{--bg:#fbfbfa;--card:#fff;--ink:#1a1d21;--dim:#6b7280;--line:#e5e7eb;--accent:#1462b5;--on-accent:#fff;--bad:#a13b2f}
+@media (prefers-color-scheme:dark){:root{--bg:#14161a;--card:#1c1f24;--ink:#e8eaed;--dim:#9aa2ad;--line:#2c3138;--accent:#5fa8ff;--on-accent:#0b1b2e;--bad:#ef7b6b}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif}
 main{max-width:520px;margin:0 auto;padding:48px 18px}
@@ -24,7 +24,7 @@ p{margin:0 0 14px;color:var(--dim);font-size:14px}
 form{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:10px}
 label{display:block;font-size:12px;font-weight:650;text-transform:uppercase;letter-spacing:.05em;color:var(--dim);margin:0 0 5px}
 input{width:100%;font:inherit;font-size:14px;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);margin:0 0 13px}
-button{appearance:none;border:0;background:var(--accent);color:#fff;font:inherit;font-weight:650;font-size:14px;padding:10px 16px;border-radius:8px;cursor:pointer}
+button{appearance:none;border:0;background:var(--accent);color:var(--on-accent);font:inherit;font-weight:650;font-size:14px;padding:10px 16px;border-radius:8px;cursor:pointer}
 details{margin-top:14px;font-size:13px;color:var(--dim)}
 details li{margin-bottom:4px}
 a{color:var(--accent)}
@@ -33,7 +33,7 @@ a{color:var(--accent)}
 <body>
 <main>
   <h1>Private dashboard</h1>
-  <p id="msg">Loading&hellip;</p>
+  <p id="msg" role="status" aria-live="polite">Loading&hellip;</p>
   <form id="connect" hidden autocomplete="off">
     <label for="repo">Repository</label>
     <input id="repo" name="repo" placeholder="owner/name" spellcheck="false" required>
@@ -80,6 +80,7 @@ a{color:var(--accent)}
     var m = $('msg');
     m.textContent = text;
     m.className = isErr ? 'err' : '';
+    m.setAttribute('role', isErr ? 'alert' : 'status');
   }
 
   function showConnect(why) {
